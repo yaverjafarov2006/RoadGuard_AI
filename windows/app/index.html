@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102c30"><title>RoadGuard AI · Pavement inspection</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#c0f781"/><path d="M9 31 16 9M31 31 24 9M20 29v-5m0-5v-3m0-4V9" stroke="#143537" stroke-linecap="round" stroke-width="3"/></svg>RoadGuard <b>AI</b></div>
+<span class="connection" id="connection">Pairing required</span></div></header>
+<section id="gate" class="wrap"><form id="form" class="card narrow">
+<div class="eyebrow">Team 22 &nbsp; / &nbsp; Private session</div><h1>Connect your camera</h1>
+<p>Enter the 12-character code from the Windows host. Your camera stays off until you start detection.</p>
+<label for="pin">Pairing code</label><input id="pin" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="12">
+<button class="primary">Connect device</button><p role="alert" id="gateMsg"></p></form></section>
+<main class="wrap" id="main" hidden>
+<div class="title"><div><div class="eyebrow">Road survey &nbsp; / &nbsp; Team 22</div><h1>Pavement inspection</h1></div><span class="tag">Research build · 23</span></div>
+<div class="grid">
+<div>
+<section class="stage">
+<div class="rail"><span id="mode">Ready</span><span id="frameName">No frame</span></div>
+<div class="screen"><video id="video" autoplay playsinline muted></video><canvas id="canvas" hidden></canvas>
+<div id="empty"><svg width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 16V9h8m20 0h8v7M6 33v7h8m20 0h8v-7M14 34l6-20m14 20-6-20M24 34v-5m0-6v-4"/></svg>
+<h2>Choose a road image</h2><p>Upload a photograph or start the rear camera.</p><button id="example">Check a validation image</button></div></div>
+<div class="rail stats"><div><span id="count">—</span>In frame</div><div><span id="fps">—</span>FPS</div><div><span id="latency">—</span>Model ms</div><div><span id="delay">—</span>Display ms</div></div>
+</section>
+<div class="actions"><button class="primary" id="start">Start Live Detection</button><button id="stop" disabled>Stop Live Detection</button><button id="upload">Upload photo</button><input type="file" accept="image/*" hidden id="file"></div>
+<p role="status" id="status">Inspect only while stationary. Counts refer to one frame.</p>
+<section class="card lower" id="bench"><div class="row"><h2>Same-frame comparison</h2><button id="compare" disabled>Compare models</button></div>
+<p>Run each model on the same captured frame using its default thresholds. Stop live detection first.</p>
+<div id="results"></div></section>
+</div>
+<aside>
+<section class="card">
+<label for="model">Detection model</label><div class="choice"><span id="modelValue" aria-hidden="true"></span><select id="model"></select></div>
+<p id="origin"></p><div class="row"><label for="threshold">Confidence</label><output id="value"></output></div>
+<input id="threshold" type="range" min="5" max="95" value="25" step="5"><div class="row"><small id="hint"></small><button id="reset" class="text">Reset</button></div></section>
+<section class="card"><div class="row"><h2>Frame detections</h2><button class="text" id="labels">Hide boxes</button></div><div id="detections"><p>Waiting for a frame.</p></div></section>
+<section class="card"><h2>Save evidence</h2>
+<label class="check"><input type="checkbox" id="gps"> Attach GPS to JSON</label><small id="gpsState">Location is optional and stays on this device.</small>
+<div class="save"><button id="capture" disabled>Capture image</button><button id="export" disabled>Save JSON</button></div>
+<p>Save the current annotated frame or its measurements. Frame data is processed on the paired host.</p></section>
+</aside></div><footer>RoadGuard AI &nbsp; · &nbsp; Visible pavement damage only &nbsp; · &nbsp; Confirm every finding visually</footer>
+</main></body></html>
