@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# The original Windows package verifies exact bytes at startup.
+windows/app/** -text
+windows/requirements.txt -text
+*.cmd -text whitespace=cr-at-eol
