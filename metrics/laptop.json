@@ -1,0 +1,29 @@
+{
+  "source": "Step 30 Windows terminal. A single known validation image repeated after warm-up. No phone transport.",
+  "unit": "ms",
+  "cpu_runs": 10,
+  "rtx_runs": 30,
+  "models": [
+    {
+      "model": "RoadGuard YOLO11s",
+      "cpu_median": 95.1,
+      "cpu_p95": 101.3,
+      "rtx_median": 11.7,
+      "rtx_p95": 13.0
+    },
+    {
+      "model": "RoadGuard YOLO11n",
+      "cpu_median": 43.4,
+      "cpu_p95": 46.4,
+      "rtx_median": 11.2,
+      "rtx_p95": 15.2
+    },
+    {
+      "model": "Quito YOLOv8s",
+      "cpu_median": 388.7,
+      "cpu_p95": 396.5,
+      "rtx_median": 12.4,
+      "rtx_p95": 13.2
+    }
+  ]
+}
