@@ -1,0 +1,58 @@
+{
+  "dataset": "RDD2022 Czech",
+  "split": "validation",
+  "images": 425,
+  "iou_match": 0.5,
+  "ap_models": [
+    {
+      "model": "YOLO11n",
+      "resolution": 640,
+      "map50": 0.181,
+      "map50_95": 0.0664,
+      "d40_ap50": 0.0756
+    },
+    {
+      "model": "YOLO11s",
+      "resolution": 640,
+      "map50": 0.1952,
+      "map50_95": 0.0732,
+      "d40_ap50": 0.1338
+    },
+    {
+      "model": "YOLO11s without mosaic",
+      "resolution": 640,
+      "map50": 0.1624,
+      "map50_95": 0.0596,
+      "d40_ap50": 0.085
+    }
+  ],
+  "d40_operating_points": [
+    {
+      "model": "YOLO11s",
+      "threshold": 0.2,
+      "tp": 5,
+      "fp": 12,
+      "fn": 24,
+      "negative_frames_with_alarms": 3
+    },
+    {
+      "model": "YOLO11s",
+      "threshold": 0.25,
+      "tp": 4,
+      "fp": 8,
+      "fn": 25,
+      "negative_frames_with_alarms": 2
+    },
+    {
+      "model": "Quito YOLOv8s (external)",
+      "threshold": 0.25,
+      "tp": 10,
+      "fp": 13,
+      "fn": 19,
+      "negative_frames_with_alarms": 9
+    }
+  ],
+  "negative_frames": 402,
+  "positive_frames": 23,
+  "provenance": "Team terminal outputs, steps 16, 17, 18 and 22. External model training overlap is unknown. Thresholds were explored on validation data."
+}
