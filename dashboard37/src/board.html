@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101514">
+<title>Yol baxışları · RoadGuard AI</title>
+<link rel="stylesheet" href="/board.css">
+<script defer src="/board.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <div class="brand"><svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RoadGuard AI"><path d="M20 145A90 90 0 1 1 180 145" stroke="#d7eb56" stroke-width="10" stroke-linecap="round"/><path d="M27 140L77 100M173 140L123 100" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M41 163Q100 210 159 163" stroke="#3bb3af" stroke-width="9" stroke-linecap="round"/><path d="M100 141C92 126 62 99 62 76A38 38 0 0 1 138 76C138 99 108 126 100 141Z" fill="#d7eb56"/><circle cx="100" cy="75" r="16" fill="#0f0f11"/><path d="M100 151V164" stroke="white" stroke-width="7" stroke-linecap="round"/></svg><span>RoadGuard AI</span></div>
+ <div class="brandSub">Yol baxışları</div>
+ <div id="barActions" hidden>
+  <span class="signal" id="signal">Qoşulur…</span>
+  <button id="history"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 2 6M3 5v7h6M12 7v5l3 2"/></svg><span>Tarixçə</span></button>
+  <button id="report" class="lime"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H5V3h1M9 16v-3m3 3V9m3 7v-5"/></svg>Hesabat</button>
+ </div>
+</div></header>
+<section class="gate card" id="gate">
+ <div class="kicker">TEAM 22 &nbsp; / &nbsp; ROADGUARD AI</div>
+ <h1>İdarəetmə paneli</h1>
+ <p>Noutbukdakı terminalda görünən <b>DASHBOARD CODE</b> ilə daxil olun.</p>
+ <form id="login"><label for="pass">Panel kodu</label>
+ <input id="pass" type="password" autocomplete="off" required maxlength="16" autocapitalize="none" spellcheck="false">
+ <button class="lime">Paneli aç</button><p role="alert" id="loginError"></p></form>
+</section>
+<main class="wrap" id="app" hidden>
+ <div id="error" role="alert" hidden></div>
+ <section class="heading">
+  <div><div class="kicker" id="eyebrow">TEAM 22 &nbsp; / &nbsp; YOL ÖRTÜYÜ</div>
+   <h1 id="pageTitle">Müşahidələr</h1></div>
+  <div id="summary">
+   <div><span>Yol qeydi</span><b id="total">0</b></div>
+   <div><span>Baxışda</span><b id="pending">0</b></div>
+   <div><span>Yoxlanıb</span><b id="checked">0</b></div>
+   <div><span>Yanlış</span><b id="rejected">0</b></div>
+  </div>
+ </section>
+ <section class="card desk">
+  <article class="left">
+   <div id="filters" class="filters">
+    <button data-filter="all" aria-pressed="true">Hamısı</button>
+    <button data-filter="pending">Baxışda</button>
+    <button data-filter="checked">Yoxlanıb</button>
+    <button data-filter="sample">Sınaq</button>
+   </div>
+   <div class="tools"><select id="damage" aria-label="Zədə sinfi"><option value="">Bütün zədələr</option><option value="D00">D00 · Uzununa çat</option><option value="D10">D10 · Eninə çat</option><option value="D20">D20 · Torvari çat</option><option value="D40">D40 · Çuxur</option></select>
+   <button id="resume" title="Son qeydi avtomatik seç" aria-pressed="true"><i></i><span>Son qeyd</span></button></div>
+   <div class="tools archive" id="dateTools" hidden>
+    <input type="date" id="day" aria-label="Tarix">
+    <button id="clearDay">Bütün tarixlər</button></div>
+   <div id="items"></div>
+   <div class="pager"><span id="which">0 qeyd</span>
+   <button id="prev" aria-label="Əvvəlki səhifə">‹</button><button id="next" aria-label="Növbəti səhifə">›</button></div>
+  </article>
+  <div class="blank" id="blank">
+   <div class="scanner"><svg viewBox="0 0 80 80"><path d="M4 25V5h19M57 5h19v20M4 55v20h19m34 0h19V55M17 61l14-43m32 43L49 18M40 21v8m0 8v10m0 9v4"/></svg></div>
+   <h2 id="emptyTitle">İlk müşahidə gözlənilir</h2>
+   <p id="emptyHelp">Telefonda “Panelə avtomatik göndər” seçimini açıq saxlayın. Yeni zədə aşkarlanan kimi şəkil və nəticə burada görünəcək.</p>
+  </div>
+  <div id="details" hidden>
+   <article class="middle">
+    <div class="line"><span id="source" class="subhead"></span><span id="recordId"></span></div>
+    <div id="imageView" class="photo">
+     <canvas id="frame" aria-label="Zədə çərçivələri olan yol görüntüsü"></canvas>
+     <button id="zoom" aria-label="Kadrı böyüt" title="Kadrı böyüt"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
+     <button id="boxes">Çərçivələri gizlət</button>
+    </div>
+    <div class="line titleLine"><h2 id="focusTitle"></h2><span id="state"></span></div>
+    <p id="timestamp"></p>
+    <div id="found"></div>
+    <div class="line technical"><span id="model"></span><span id="ms"></span></div>
+   </article>
+   <article class="right">
+    <div class="line"><span class="subhead">Təxmini məkan</span>
+     <svg viewBox="0 0 24 24"><path d="M19.5 10c0 5.3-7.5 12-7.5 12S4.5 15.3 4.5 10a7.5 7.5 0 0 1 15 0z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+    <div id="geo"></div>
+    <div class="review">
+     <h3>Yoxlama</h3><p id="verifyHint">Şəkildəki zədəni vizual yoxlayın.</p>
+     <div class="reviewActions">
+      <button data-action="checked" class="teal">✓ &nbsp;Təsdiqlə</button>
+      <button data-action="rejected">Yanlış siqnal</button>
+      <button data-action="pending">Baxışa qaytar</button>
+     </div>
+     <div class="downloads">
+      <button id="savePng"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Şəkli yüklə</button>
+      <button id="remove" aria-label="Qeydi sil" title="Qeydi sil"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 5V3h6v2M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button>
+     </div>
+    </div>
+   </article>
+  </div>
+ </section>
+ <footer><span id="foot">Hər qeyd bir kadrdır. Eyni zədə bir neçə qeyddə görünə bilər.</span><span id="disk"></span></footer>
+</main>
+<div id="modal" hidden>
+ <section class="card dialog" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="line"><div class="kicker">ROADGUARD AI &nbsp; / &nbsp; TEAM 22</div><button id="close" aria-label="Bağla">×</button></div>
+  <h2 id="reportTitle">Yol baxışları üzrə hesabat</h2>
+  <p id="reportInfo"></p>
+  <div id="reportRows"></div>
+  <p>Sınaq kadrları hesabatdan çıxarılır. Rəqəmlər müşahidə kadrlarının sayını göstərir. Coğrafi koordinatlar yalnız müvafiq seçim aktiv olduqda ixrac edilir.</p>
+  <label><input id="exportGPS" type="checkbox"> İcazə ilə alınmış GPS-i ixraca əlavə et</label>
+  <div class="reportActions"><button id="csv" class="teal">CSV yüklə</button><button id="json">JSON yüklə</button><button id="print">Çap / PDF</button></div>
+  <p id="reportError" role="alert"></p>
+ </section>
+</div>
+<div id="toast" role="status" hidden></div>
+</body></html>
