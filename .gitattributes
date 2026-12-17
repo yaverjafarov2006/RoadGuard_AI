@@ -2,4 +2,5 @@
 # The original Windows package verifies exact bytes at startup.
 windows/app/** -text
 windows/requirements.txt -text
-*.cmd -text whitespace=cr-at-eol
+# Restore native Windows command script endings in every checkout.
+*.cmd text eol=crlf
