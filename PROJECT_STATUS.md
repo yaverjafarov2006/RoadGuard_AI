@@ -10,6 +10,12 @@ Team 22 · 17 December 2026 · Submission due 18 December 2026
 - Private HTTPS and a live iPhone 14 Pro Max Safari session worked. The saved 224-frame timing run used Quito. The operator subsequently reported a successful field check. No independently labeled field set was supplied.
 - The optional Step 35 camera modifications were deferred by the team. This delivery preserves the tested Step 23 phone client and Step 30 RTX runtime.
 
+## Live dashboard · Step 37
+
+On 17 December the operator confirmed that phone detections appeared automatically in the [dashboard](dashboard37/). This check covered phone-to-laptop delivery. The earlier 224-frame run measured the original phone workflow. Panel latency, GPS accuracy and the number of distinct defects have not been measured in the field.
+
+The dashboard keeps evidence on the presenter’s laptop. A reviewer can inspect the image, accept or flag the observation, and export the filtered history. The validation example is labeled separately and excluded from field reports.
+
 ## Presentation
 
 The presenter reports recording a field demonstration on the team iPhone. The team will show its own phone for the live segment and keep the recording available for playback. The audience needs no individual access. The recording remains outside the repository. Confirm the displayed model from the recording before identifying it. See the [presenter guide](docs/DEPLOYMENT.md).

@@ -6,7 +6,8 @@
 - [x] Verify the Windows CPU and RTX builds and a private iPhone Safari session.
 - [x] Keep the original camera pipeline for rehearsal. Defer the experimental resizing change.
 - [x] Record the phone demonstration and prepare a source-only release.
-- [ ] Confirm the intended team remote, push the reviewed files and verify the resulting commit.
+- [x] Publish the reviewed source snapshot to the team repository and verify the commit.
+- [x] Deliver the [review dashboard](dashboard37/) and confirm automatic delivery of phone detections on the presenter’s setup.
 - [ ] Check offline playback and ensure the recording omits pairing codes, location and identifiable bystanders.
 - [ ] Rehearse live on Team 22 YOLO11s. Record a separate matched YOLO11n session. Report Quito under its own name.
 - [ ] Check Android Chrome on hardware. Record unavailable devices explicitly.
