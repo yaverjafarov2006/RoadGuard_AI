@@ -6,6 +6,29 @@ RoadGuard AI locates visible cracks and potholes in road photographs and live ph
 
 [Live dashboard](dashboard37/) · [Presenter’s demo guide](docs/DEPLOYMENT.md) · [Validation results](EXPERIMENTS.md) · [Dataset](DATASET_CARD.md) · [Project status](PROJECT_STATUS.md) · [Roadmap](ROADMAP.md)
 
+## Live iPhone demo
+
+On wet pavement, RoadGuard follows a longitudinal crack on the left and flags a possible pothole on the right. Both recordings show **Quito YOLOv8s**, the external model running on the laptop’s RTX 4050.
+
+[![Two iPhone recordings side by side. Yellow boxes follow a crack and orange boxes mark possible potholes. Each screen shows the frame count, FPS and processing times.](docs/roadguard-live.gif)](docs/roadguard-iphone-demo.mp4?raw=true)
+
+[Download both recordings · MP4 · 29 seconds](docs/roadguard-iphone-demo.mp4?raw=true) · The silent video shows the crack first, then the pothole at 0:10. We cropped out the private browser address.
+
+<details>
+<summary>View two field screenshots and their frame timings</summary>
+
+| Longitudinal crack · D00 | Possible pothole · D40 |
+| :---: | :---: |
+| [![Frame 268 with two overlapping yellow boxes along the same crack](docs/roadguard-crack.png)](docs/roadguard-crack.png) | [![Frame 68 with an orange box on a water-covered patch of pavement](docs/roadguard-pothole.png)](docs/roadguard-pothole.png) |
+| Frame 268 · 2.0 FPS | Frame 68 · 0.8 FPS |
+| Model 95 ms · Display 447 ms | Model 90 ms · Display 957 ms |
+
+The two boxes in frame 268 overlap on the same crack. In frame 68, standing water obscures the pavement. Both examples need visual review.
+
+</details>
+
+The percentages on screen are confidence scores for individual predictions. We measured detection accuracy separately on the [labeled validation set](#results-at-a-glance).
+
 ## What the models detect
 
 | ID | Label | Damage |
@@ -55,7 +78,7 @@ python tools/summarize.py
 python -B -m unittest discover -s tests -v
 ```
 
-The presenter uses a private iPhone connection and has recorded the field demonstration. Live inference on the laptop requires the verified Windows 23 package and RTX environment. The [operator guide](docs/DEPLOYMENT.md) explains how to run that installation. This repository excludes all model binaries, private runtime files, photos, tunnel addresses and access codes.
+The presenter connects the iPhone over a private HTTPS link. Live inference on the laptop requires the verified Windows 23 package and RTX environment. The [operator guide](docs/DEPLOYMENT.md) explains how to run that installation. The repository includes the public demo above. Model binaries, private runtime files, original captures, tunnel addresses and access codes stay off GitHub.
 
 | Directory | Contents |
 | --- | --- |
