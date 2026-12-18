@@ -4,7 +4,7 @@
 
 RoadGuard AI locates visible cracks and potholes in road photographs and live phone frames. A phone sends one JPEG at a time to FastAPI on the presenter’s laptop. The app draws each result on its matching frame, shows confidence and response time, and lets the operator compare three detectors on one image.
 
-[Live dashboard](dashboard37/) · [Presenter’s demo guide](docs/DEPLOYMENT.md) · [Validation results](EXPERIMENTS.md) · [Dataset](DATASET_CARD.md) · [Project status](PROJECT_STATUS.md) · [Roadmap](ROADMAP.md)
+[Live dashboard](#live-review-dashboard) · [Presenter’s demo guide](docs/DEPLOYMENT.md) · [Validation results](EXPERIMENTS.md) · [Dataset](DATASET_CARD.md) · [Project status](PROJECT_STATUS.md) · [Roadmap](ROADMAP.md)
 
 ## Live iPhone demo
 
@@ -42,7 +42,26 @@ The app starts with the team's **YOLO11s**. The second team model, YOLO11n, prov
 
 ## Live review dashboard
 
-With [Panel 37](dashboard37/), the presenter can point an iPhone at the road and see a new observation appear on the laptop. Each saved frame includes the model, time, confidence and boxes. A reviewer can confirm a finding, flag a false alarm, browse history and export a report. The team confirmed automatic delivery from the phone to the dashboard on 17 December 2026.
+With auto-send on, [Panel 37](dashboard37/) adds a phone frame to the laptop’s review queue when a prediction passes the confidence threshold. The team verified iPhone-to-dashboard delivery on 17 December 2026.
+
+[![Panel 37 in Azerbaijani. A yellow box marks a possible longitudinal crack in the selected photo. Three observations await review and one has been checked.](docs/roadguard-dashboard.svg)](docs/roadguard-dashboard.svg)
+
+*In this local demo, the external Quito YOLOv8s model ran on CPU using [RDD2022 Czech photos](THIRD_PARTY.md). The yellow box marks a possible longitudinal crack in `Czech_003285` with 71.1% confidence. Both screenshots use a separate demo database.*
+
+- **Find a frame.** Follow the latest observation with **Son qeyd** or open **Tarixçə** to filter by date, damage class and review status.
+- **Review the prediction.** Zoom in and toggle the boxes to inspect the pavement. Choose **Təsdiqlə** to confirm a finding or **Yanlış siqnal** to flag a false alarm. **Şəkli yüklə** saves the current view as a PNG.
+- **Share a report.** Open **Hesabat** to see counts by status and damage class. Export the filtered records as CSV or JSON, or print the summary to PDF.
+
+<details>
+<summary>View the report for these four photos</summary>
+
+[![Report showing four observations, three pending and one checked, plus counts by damage class and CSV, JSON and print controls.](docs/roadguard-report.svg)](docs/roadguard-report.svg)
+
+The fifth row is a built-in sample (**Sınaq**), so it stays out of the report. One photo contains both a crack and a possible pothole, so the four photos contribute five class counts.
+
+</details>
+
+### Run the dashboard
 
 Run these commands from the repository root on the verified presenter laptop. Skip the build command if the package is already in Downloads.
 
@@ -53,7 +72,7 @@ py -3.12 -I -B "$HOME\Downloads\RoadGuard_Panel37.pyz" --start
 
 The phone opens the existing private HTTPS address. The operator opens [the dashboard on the laptop](http://127.0.0.1:8723/dashboard). Each has its own access code. Follow the [demo guide](docs/DEPLOYMENT.md) for pairing and a known-image check.
 
-Automatic saving starts enabled. It can be switched off on the phone. The local SQLite history stores observations that pass the active threshold. GPS sharing with the panel requires a separate opt-in. Nearby frames can describe the same defect even after duplicate suppression. Validation examples stay out of field totals and reports.
+Auto-send is on by default. You can switch it off on the phone before capture. Panel 37 saves observations locally in SQLite. Live GPS sharing and GPS export are separate opt-in settings. Nearby frames can show the same defect even after duplicate suppression.
 
 ## Results at a glance
 
